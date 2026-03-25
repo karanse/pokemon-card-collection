@@ -4,15 +4,27 @@ import { pokemons } from "./Data"
 import CardGrid from "./CardGrid"
 import Title from "./Title"
 import Filter from "./Filter"
+import SearchBar from './SearchBar'
 
 
 
 function App() {
 
   const [selectedType, setSelectedType] = useState(null);
+  const [search, setSearch] = useState("");
+  const [favorites, setFavorites] = useState([]);
+  const [showFavorites, setShowFavorites] = useState(false);
 
+  const toggleFavorite = (id) => {
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id]);
+  };
 
-  const filteredPokemon = selectedType ? pokemons.filter((pokemon) => pokemon.type === selectedType) : pokemons;
+  const filteredPokemon = pokemons
+    .filter((pokemon) => selectedType ? pokemon.type === selectedType:   pokemons)
+    .filter((pokemon) => pokemon.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
+    .filter((pokemon) => showFavorites ? favorites.includes(pokemon.id) : true)
+
 
   return (
     <>
@@ -21,6 +33,7 @@ function App() {
       selectedType={selectedType}
       setSelectedType={setSelectedType}
     />
+    <SearchBar search={search} setSearch={setSearch}/>
 
     <CardGrid filteredPokemon={filteredPokemon}/>
     </>
