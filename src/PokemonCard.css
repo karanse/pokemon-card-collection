@@ -1,0 +1,45 @@
+.card {
+  border-radius: 16px;
+  padding: 16px;
+  width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.card-header {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-header h2 {
+  font-size: 24px;
+  margin: 0;
+  text-transform: capitalize;
+  color: rgb(50, 47, 47);
+}
+
+.type-badge {
+  color: white;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}

@@ -1,0 +1,31 @@
+.filter-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.filter-badge {
+  font-size: 13px;
+  color: rgb(129, 106, 106);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+
+.filter-badge:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.filter-badge.active {
+  color: rgb(9, 8, 8) !important;
+  transform: scale(1.05);
+}
