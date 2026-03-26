@@ -23,7 +23,8 @@ function App() {
   const filteredPokemon = pokemons
     .filter((pokemon) => selectedType ? pokemon.type === selectedType:   pokemons)
     .filter((pokemon) => pokemon.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
-    .filter((pokemon) => showFavorites ? favorites.includes(pokemon.id) : true)
+    .filter((pokemon) => showFavorites ? favorites.includes(Number(pokemon.id)) : true
+  );
 
 
   return (
@@ -33,9 +34,18 @@ function App() {
       selectedType={selectedType}
       setSelectedType={setSelectedType}
     />
-    <SearchBar search={search} setSearch={setSearch}/>
+    <SearchBar
+      search={search}
+      setSearch={setSearch}
+      showFavorites={showFavorites}
+      setShowFavorites={setShowFavorites}
+      />
 
-    <CardGrid filteredPokemon={filteredPokemon}/>
+    <CardGrid
+      filteredPokemon={filteredPokemon}
+      favorites={favorites}
+      toggleFavorite={toggleFavorite}
+    />
     </>
   )
 }

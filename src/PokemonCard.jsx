@@ -3,7 +3,8 @@ import { typeData } from "./Data"
 import "./PokemonCard.css";
 
 
-const PokemonCard = ({ pokemon }) => {
+const PokemonCard = ({ pokemon, favorites, toggleFavorite }) => {
+  const isFavorite = favorites.includes(pokemon.id);
   const color = typeData[pokemon.type.toLowerCase()].color;
   const lightColor = color + "20";
   const mediumColor = color + "40";
@@ -15,6 +16,11 @@ const PokemonCard = ({ pokemon }) => {
         backgroundColor: lightColor,
         border: `2px solid ${color}`
     }}>
+      <button
+        className="favorite-btn"
+        onClick={() => toggleFavorite(pokemon.id)}>
+           {isFavorite ? "⭐" : "☆"}
+        </button>
       <img
         src= {`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`}
         alt={pokemon.name}

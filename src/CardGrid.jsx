@@ -1,11 +1,15 @@
 import  PokemonCard  from "./PokemonCard"
 import "./CardGrid.css"
 
-const CardGrid = ({ filteredPokemon }) => {
+const CardGrid = ({ filteredPokemon, favorites, toggleFavorite }) => {
   return (
     <div className = "grid">
       {filteredPokemon.map((pokemon) => (
-        <PokemonCard pokemon={pokemon} />
+        <PokemonCard
+          key={pokemon.id}
+          pokemon={pokemon}
+          favorites={favorites}
+          toggleFavorite={toggleFavorite} />
       ))}
     </div>
   )
