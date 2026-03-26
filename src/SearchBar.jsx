@@ -1,4 +1,4 @@
-import "./Search.css"
+import "./SearchBar.css"
 
 const SearchBar = ({
   search,
@@ -6,7 +6,7 @@ const SearchBar = ({
   showFavorites,
   setShowFavorites }) => {
   return (
-    <div className="search-raw">
+    <div className="search-row">
       <input
         type="text"
         placeholder="Search Pokemon..."
